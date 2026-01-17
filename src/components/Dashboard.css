@@ -1,0 +1,132 @@
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard:has(.page-content > *:first-child.chat-conversation) {
+  padding-bottom: 0;
+}
+
+.dashboard:not(:has(.page-content > *:first-child.chat-conversation)) {
+  padding-bottom: 70px;
+}
+
+.top-bar {
+  background: var(--bg-primary);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo {
+  color: var(--text-primary);
+  font-size: 28px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+  background: var(--bg-secondary);
+}
+
+.page-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--bg-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 12px;
+  box-shadow: 0 -2px 20px var(--shadow-lg);
+  z-index: 100;
+  border-top: 1px solid var(--border);
+}
+
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 6px 20px;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.bottom-nav button svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+}
+
+.bottom-nav button span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bottom-nav button.active {
+  color: var(--accent);
+}
+
+.bottom-nav button.active svg {
+  stroke-width: 2.5;
+}
+
+.bottom-nav button:active {
+  transform: scale(0.92);
+}
